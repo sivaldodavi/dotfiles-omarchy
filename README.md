@@ -9,6 +9,7 @@ Cada ajuste fica organizado com sua documentação em [`docs/`](docs/) e os arqu
 | # | Tema | Documentação | Config |
 |---|------|--------------|--------|
 | 01 | Touchpad / Mousepad (botão direito e botão principal por áreas físicas) | [01-touchpad-botoes.md](docs/01-touchpad-botoes.md) | [config/hypr/input.lua](config/hypr/input.lua) |
+| 02 | Teclado ThinkPad ABNT2 (tecla `/` e `?` no lugar do Ctrl direito) | [02-teclado-thinkpad-abnt2.md](docs/02-teclado-thinkpad-abnt2.md) | [config/hypr/input-thinkpad-abnt2.lua](config/hypr/input-thinkpad-abnt2.lua) |
 
 ## Repositórios relacionados
 
