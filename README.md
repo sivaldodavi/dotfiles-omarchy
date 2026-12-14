@@ -10,6 +10,10 @@ Cada ajuste fica organizado com sua documentação em [`docs/`](docs/) e os arqu
 |---|------|--------------|--------|
 | 01 | Touchpad / Mousepad (botão direito e botão principal por áreas físicas) | [01-touchpad-botoes.md](docs/01-touchpad-botoes.md) | [config/hypr/input.lua](config/hypr/input.lua) |
 
+## Repositórios relacionados
+
+- [Holyrics-in-omarchy](https://github.com/sivaldodavi/Holyrics-in-omarchy) — guia separado para instalação e configuração do Holyrics no Omarchy/Hyprland (não duplicado aqui; consulte e aplique diretamente por lá quando estiver configurando o sistema).
+
 ## Regras Gerais no Omarchy
 
 - **Nunca edite** arquivos em `/usr/share/omarchy/` (eles são sobrescritos nas atualizações do sistema).
