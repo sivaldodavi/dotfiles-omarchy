@@ -1,0 +1,21 @@
+# dotfiles-omarchy
+
+Repositório pessoal com configurações e guias práticos para personalizar o **Omarchy** (Arch Linux + Hyprland).
+
+Cada ajuste fica organizado com sua documentação em [`docs/`](docs/) e os arquivos de configuração correspondentes em [`config/`](config/), para facilitar a consulta e replicação em futuras instalações.
+
+## Guias e Configurações
+
+| # | Tema | Documentação | Config |
+|---|------|--------------|--------|
+| 01 | Touchpad / Mousepad (botão direito e botão principal por áreas físicas) | [01-touchpad-botoes.md](docs/01-touchpad-botoes.md) | [config/hypr/input.lua](config/hypr/input.lua) |
+
+## Regras Gerais no Omarchy
+
+- **Nunca edite** arquivos em `/usr/share/omarchy/` (eles são sobrescritos nas atualizações do sistema).
+- Coloque sempre suas customizações em `~/.config/` (no caso do Hyprland, em `~/.config/hypr/`).
+- Após editar arquivos `.lua` do Hyprland, valide com:
+  ```bash
+  hyprctl reload
+  hyprctl configerrors
+  ```
