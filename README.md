@@ -10,10 +10,16 @@ Cada ajuste fica organizado com sua documentação em [`docs/`](docs/) e os arqu
 |---|------|--------------|--------|
 | 01 | Touchpad / Mousepad (botão direito e botão principal por áreas físicas) | [01-touchpad-botoes.md](docs/01-touchpad-botoes.md) | [config/hypr/input.lua](config/hypr/input.lua) |
 | 02 | Teclado ThinkPad ABNT2 (tecla `/` e `?` no lugar do Ctrl direito) | [02-teclado-thinkpad-abnt2.md](docs/02-teclado-thinkpad-abnt2.md) | [config/hypr/input-thinkpad-abnt2.lua](config/hypr/input-thinkpad-abnt2.lua) |
+| 03 | Holyrics no Omarchy (projeção em projetor/monitor secundário) | [holyrics/README.md](holyrics/README.md) | [holyrics/install.sh](holyrics/install.sh), [holyrics/examples/](holyrics/examples/) |
 
-## Repositórios relacionados
+## Holyrics no Omarchy
 
-- [Holyrics-in-omarchy](https://github.com/sivaldodavi/Holyrics-in-omarchy) — guia separado para instalação e configuração do Holyrics no Omarchy/Hyprland (não duplicado aqui; consulte e aplique diretamente por lá quando estiver configurando o sistema).
+O conteúdo do antigo repositório **Holyrics-in-omarchy** foi incorporado aqui, na pasta [`holyrics/`](holyrics/):
+
+- Guia completo de instalação/configuração: [`holyrics/README.md`](holyrics/README.md)
+- Instalador: [`holyrics/install.sh`](holyrics/install.sh) (regras de janela do Hyprland, saída primária do XWayland, GTK2, fonte Bebas Neue)
+- Exemplos: [`holyrics/examples/`](holyrics/examples/) (`holyrics.lua`, `holyrics.desktop`, `autostart.snippet.lua`)
+- Skill: [`holyrics/skills/holyrics-omarchy/SKILL.md`](holyrics/skills/holyrics-omarchy/SKILL.md)
 
 ## Regras Gerais no Omarchy
 
