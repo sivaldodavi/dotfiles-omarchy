@@ -11,6 +11,7 @@ Cada ajuste fica organizado com sua documentação em [`docs/`](docs/) e os arqu
 | 01 | Touchpad / Mousepad (botão direito e botão principal por áreas físicas) | [01-touchpad-botoes.md](docs/01-touchpad-botoes.md) | [config/hypr/input.lua](config/hypr/input.lua) |
 | 02 | Teclado ThinkPad ABNT2 no **Lenovo IdeaPad 3i** (tecla `/` e `?` no lugar do Ctrl direito) | [02-teclado-thinkpad-abnt2.md](docs/02-teclado-thinkpad-abnt2.md) | [config/hypr/input-thinkpad-abnt2.lua](config/hypr/input-thinkpad-abnt2.lua) |
 | 03 | Holyrics no Omarchy (projeção em projetor/monitor secundário) | [holyrics/README.md](holyrics/README.md) | [holyrics/install.sh](holyrics/install.sh), [holyrics/examples/](holyrics/examples/) |
+| 04 | Barra sem clima/relógios mundiais e Brave como navegador padrão | [04-barra-e-navegador.md](docs/04-barra-e-navegador.md) | [config/omarchy/shell.json](config/omarchy/shell.json) |
 
 ## Holyrics no Omarchy
 
