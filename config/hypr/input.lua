@@ -3,6 +3,12 @@
 
 hl.config({
   input = {
+    -- ABNT2 no Lenovo IdeaPad 3i (15IGL05 / 82BU): teclado layout ThinkPad,
+    -- com a tecla / ? ° no lugar do Ctrl direito (RCTL).
+    kb_layout = "br",
+    kb_variant = "thinkpad",
+    kb_model = "abnt2",
+
     touchpad = {
       -- Use physical bottom-left / bottom-right click areas instead of two-finger clickfinger.
       clickfinger_behavior = false,

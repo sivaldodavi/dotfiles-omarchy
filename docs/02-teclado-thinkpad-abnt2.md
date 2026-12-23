@@ -1,8 +1,10 @@
-# 02 — Teclado ThinkPad ABNT2 no Omarchy (Hyprland)
+# 02 — Teclado ThinkPad ABNT2 no Omarchy (Hyprland) — Lenovo IdeaPad 3i
+
+> **Confirmado no Lenovo IdeaPad 3i (15IGL05, produto 82BU):** mesmo sendo um **IdeaPad**, o teclado ABNT2 deste modelo é o **layout ThinkPad** — a tecla `/ ? °` fica no lugar do **Ctrl direito (`<RCTL>`)**. Portanto, use `kb_variant = "thinkpad"` (e não a variante padrão do `br`). Validado com `hyprctl devices`: `rules: r "", m "abnt2", l "br", v "thinkpad"` → `Portuguese (Brazil, IBM/Lenovo ThinkPad)`.
 
 ## O problema
 
-Nos notebooks **IBM / Lenovo ThinkPad** com layout **ABNT2**, a tecla de **`/` (barra) e `?` (interrogação)** fica fisicamente no lugar do **Ctrl direito (`<RCTL>`)**, ao lado do AltGr e das setas — e não ao lado do Shift direito.
+Nos notebooks **IBM / Lenovo ThinkPad** (e no **Lenovo IdeaPad 3i**) com layout **ABNT2**, a tecla de **`/` (barra) e `?` (interrogação)** fica fisicamente no lugar do **Ctrl direito (`<RCTL>`)**, ao lado do AltGr e das setas — e não ao lado do Shift direito.
 
 Por padrão, o Omarchy lê `XKBLAYOUT` e `XKBVARIANT` de `/etc/vconsole.conf` (ou `~/.config/omarchy/keyboard-layouts`), mas:
 - deixa `kb_model = ""`;
