@@ -12,6 +12,7 @@ Cada ajuste fica organizado com sua documentação em [`docs/`](docs/) e os arqu
 | 02 | Teclado ThinkPad ABNT2 no **Lenovo IdeaPad 3i** (tecla `/` e `?` no lugar do Ctrl direito) | [02-teclado-thinkpad-abnt2.md](docs/02-teclado-thinkpad-abnt2.md) | [config/hypr/input-thinkpad-abnt2.lua](config/hypr/input-thinkpad-abnt2.lua) |
 | 03 | Holyrics no Omarchy (projeção em projetor/monitor secundário) | [holyrics/README.md](holyrics/README.md) | [holyrics/install.sh](holyrics/install.sh), [holyrics/examples/](holyrics/examples/) |
 | 04 | Barra sem clima/relógios mundiais e Brave como navegador padrão | [04-barra-e-navegador.md](docs/04-barra-e-navegador.md) | [config/omarchy/shell.json](config/omarchy/shell.json) |
+| 05 | SSH via agente do Bitwarden (corrige `Permission denied (publickey)`) | [05-ssh-agent-bitwarden.md](docs/05-ssh-agent-bitwarden.md) | [config/uwsm/env.d/20-bitwarden-ssh-agent](config/uwsm/env.d/20-bitwarden-ssh-agent), [config/bash/bashrc-bitwarden-ssh-agent.snippet](config/bash/bashrc-bitwarden-ssh-agent.snippet) |
 
 ## Holyrics no Omarchy
 
