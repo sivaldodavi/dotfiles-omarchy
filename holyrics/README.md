@@ -75,14 +75,30 @@ O Holyrics cria várias janelas auxiliares (previews/controles) com título vazi
 
 ## Passo a passo do que foi feito
 
-### 1. Extrair o AppImage em vez de instalar FUSE
+### 1. Baixar com aria2 e extrair o AppImage em vez de instalar FUSE
+
+O link oficial de download do instalador Linux é `https://holyrics.com.br/download/app/download-setup-linux.php`. Ele redireciona para um `.zip` no Dropbox; o `aria2c` segue o redirecionamento. O `.zip` contém o AppImage `Holyrics-linux-setup-2.30.0.run`.
+
+Instale as ferramentas de download e extração (Arch/Omarchy):
+
+```bash
+sudo pacman -S --needed aria2 unzip
+```
+
+Baixe, extraia e instale:
 
 ```bash
 cd ~/Downloads
-./Holyrics-linux-setup.run --appimage-extract
+aria2c -x 8 -s 8 -k 1M -o Holyrics-linux-setup.zip \
+  'https://holyrics.com.br/download/app/download-setup-linux.php'
+unzip -o Holyrics-linux-setup.zip
+./Holyrics-linux-setup-2.30.0.run --appimage-extract
 cd squashfs-root
 ./AppRun --mode text --prefix /opt/Holyrics
 ```
+
+> O nome do `.run` muda conforme a versão. Confira com `ls Holyrics-linux-setup-*.run` se necessário.
+> Evite copiar links diretos do Dropbox (`dl.dropboxusercontent.com/...`): eles expiram; use sempre o link oficial.
 
 ### 2. Instalar GTK2 do Arch Linux Archive
 
@@ -248,7 +264,7 @@ Se as suas saídas de vídeo tiverem outros nomes, você pode sobrescrever via v
 PRIMARY_OUTPUT=eDP-1 PROJECTOR_OUTPUT=HDMI-A-1 ./install.sh
 ```
 
-O script instala o GTK2 (se faltar), copia o ícone e cria a entrada desktop, configura as regras do Hyprland (incluindo `idle_inhibit = "always"` na projeção) e grava a regra de escala 1 do projetor em `~/.config/hypr/monitors.lua`. Revise-o antes de rodar.
+O script instala o GTK2 (se faltar), copia o ícone e cria a entrada desktop, configura as regras do Hyprland (incluindo `idle_inhibit = "always"` na projeção) e grava a regra de escala 1 do projetor em `~/.config/hypr/monitors.lua`. Ele assume que o Holyrics já está em `/opt/Holyrics`; baixe e extraia o instalador com `aria2c` conforme o passo 1 antes de rodá-lo. Revise-o antes de rodar.
 
 ---
 
@@ -333,3 +349,4 @@ O arquivo da fonte está em `fonts/bebas-neue/` (licença OFL). Consulte `fonts/
 - Hyprland Window Rules: https://wiki.hypr.land/Configuring/Basics/Window-Rules/
 - Omarchy: https://omarchy.org
 - Holyrics: https://www.holyrics.com
+- Download do Holyrics (Linux): https://holyrics.com.br/download/app/download-setup-linux.php

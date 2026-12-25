@@ -18,18 +18,24 @@ Esta skill replica um setup funcional do Holyrics no Omarchy (Hyprland, Wayland)
 
 - Omarchy com Hyprland.
 - Monitor/projetor secundário conectado em modo **estendido**.
-- Instalador do Holyrics baixado (`.run` / AppImage).
+- `aria2` e `unzip` instalados (`sudo pacman -S --needed aria2 unzip`).
+- Acesso ao link oficial do instalador Linux: https://holyrics.com.br/download/app/download-setup-linux.php
 
 ## Passos
 
-### 1. Extrair e instalar o Holyrics
+### 1. Baixar com aria2, extrair e instalar o Holyrics
 
 ```bash
 cd ~/Downloads
-./Holyrics-linux-setup.run --appimage-extract
+aria2c -x 8 -s 8 -k 1M -o Holyrics-linux-setup.zip \
+  'https://holyrics.com.br/download/app/download-setup-linux.php'
+unzip -o Holyrics-linux-setup.zip
+./Holyrics-linux-setup-2.30.0.run --appimage-extract
 cd squashfs-root
 ./AppRun --mode text --prefix /opt/Holyrics
 ```
+
+O link oficial redireciona para um `.zip` no Dropbox que contém o AppImage `Holyrics-linux-setup-2.30.0.run`. O `aria2c` segue o redirecionamento. Links diretos do Dropbox expiram; use sempre o link oficial.
 
 ### 2. Instalar GTK2 (dependência do JavaFX 8)
 

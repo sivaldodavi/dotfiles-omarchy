@@ -18,7 +18,15 @@ GTK2_URL="https://archive.archlinux.org/packages/g/gtk2/gtk2-2.24.33-5-x86_64.pk
 GTK2_PKG="/tmp/gtk2-holyrics.pkg.tar.zst"
 
 if [ ! -f "/opt/Holyrics/Holyrics.jar" ]; then
-  echo "Warning: /opt/Holyrics/Holyrics.jar not found. Extract/install Holyrics to /opt/Holyrics first."
+  cat >&2 <<'EOF'
+Warning: /opt/Holyrics/Holyrics.jar not found. Install Holyrics first:
+  cd ~/Downloads
+  aria2c -x 8 -s 8 -k 1M -o Holyrics-linux-setup.zip 'https://holyrics.com.br/download/app/download-setup-linux.php'
+  unzip -o Holyrics-linux-setup.zip
+  ./Holyrics-linux-setup-2.30.0.run --appimage-extract
+  cd squashfs-root && ./AppRun --mode text --prefix /opt/Holyrics
+Then run this script again.
+EOF
 fi
 
 echo "==> Checking GTK2 (JavaFX 8 dependency)..."
