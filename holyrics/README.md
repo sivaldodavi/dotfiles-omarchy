@@ -124,9 +124,23 @@ end)
 
 ### 5. Corrigir escala do projetor
 
+A escala precisa ficar **persistente**, porque o comando abaixo só funciona com o projetor conectado na hora:
+
 ```bash
 omarchy hyprland monitor scaling --monitor HDMI-A-1 1
 ```
+
+Para valer sempre (inclusive quando o projetor é conectado depois), adicione em `~/.config/hypr/monitors.lua`:
+
+```lua
+-- Projetor BenQ (800x600): escala 1. Sem isso o Hyprland usa escala 2 e a
+-- projeção fica com metade da resolução lógica (400x300).
+hl.monitor({ output = "HDMI-A-1", mode = "preferred", position = "auto", scale = 1 })
+```
+
+Arquivo de exemplo: `holyrics/examples/monitors.snippet.lua`.
+
+> Sem essa regra, se o projetor não estava conectado quando a escala foi mudada, o Hyprland volta para escala 2 e a janela pública fica com 400x300 lógicos em vez de 800x600.
 
 ### 6. Adicionar regras de janela do Hyprland
 
@@ -137,9 +151,23 @@ Arquivo `~/.config/hypr/holyrics.lua`:
 -- do Hyprland não gerenciá-las (foi feito para WMs não-tiling).
 o.window("Holyrics", { float = true, no_blur = true, opaque = true })
 
--- Janelas de projeção e wallpaper vão para o projetor (HDMI-A-1) em fullscreen,
--- sem roubar foco, sem blur/dim/sombra e impedindo a tela de apagar/bloquear.
-o.window({ class = "Holyrics", title = "^(Presentation.*|Wallpaper - Public)$" }, {
+-- Camadas de vídeo de fundo do Holyrics: só vão para o projetor (HDMI-A-1),
+-- sem fullscreen para não competir com a janela pública.
+o.window({ class = "Holyrics", title = "^Presentation - Video BG Layer.*$" }, {
+  float = true,
+  monitor = "HDMI-A-1",
+  no_anim = true,
+  no_focus = true,
+  no_blur = true,
+  opaque = true,
+  no_dim = true,
+  no_shadow = true,
+  ["hyprbars:no_bar"] = true,
+})
+
+-- Só a janela pública e o papel de parede público vão para o projetor em
+-- fullscreen, sem roubar foco, sem blur/dim/sombra e mantendo a tela acesa.
+o.window({ class = "Holyrics", title = "^(Presentation - Public|Wallpaper - Public)$" }, {
   float = true,
   fullscreen = true,
   monitor = "HDMI-A-1",
@@ -153,6 +181,8 @@ o.window({ class = "Holyrics", title = "^(Presentation.*|Wallpaper - Public)$" }
   ["hyprbars:no_bar"] = true,
 })
 ```
+
+> A regra antiga `^Presentation.*$` também capturava as janelas auxiliares `Presentation - Video BG Layer *`. Elas não devem receber `fullscreen`: só a janela pública e o papel de parede público devem.
 
 Carregar em `~/.config/hypr/hyprland.lua`:
 
@@ -192,12 +222,12 @@ require("hypr.holyrics")
 
 1. A janela principal do Holyrics fica flutuante em `eDP-1`.
 2. Ao iniciar uma projeção pública, o Holyrics cria janelas cujos títulos começam com `Presentation -` (ex.: `Presentation - Public`, `Presentation - Video BG Layer 1`, `Presentation - Video BG Layer 1 - Color Base`).
-3. As regras acima capturam esses títulos e forçam:
+3. A janela `Presentation - Public` e a `Wallpaper - Public` (fundo) são as únicas forçadas a:
    - float,
    - fullscreen,
    - abertura em `HDMI-A-1`,
    - sem animação e sem roubar foco.
-4. A janela `Wallpaper - Public` (fundo) é tratada igual.
+4. As janelas `Presentation - Video BG Layer *` só são enviadas para `HDMI-A-1`, sem fullscreen.
 
 Resultado: a projeção cai no projetor em tela cheia, enquanto a janela de controle permanece no notebook.
 
@@ -218,7 +248,7 @@ Se as suas saídas de vídeo tiverem outros nomes, você pode sobrescrever via v
 PRIMARY_OUTPUT=eDP-1 PROJECTOR_OUTPUT=HDMI-A-1 ./install.sh
 ```
 
-O script instala o GTK2 (se faltar), copia o ícone e cria a entrada desktop, configura as regras do Hyprland (incluindo `idle_inhibit = "always"` na projeção) e ajusta a escala do projetor. Revise-o antes de rodar.
+O script instala o GTK2 (se faltar), copia o ícone e cria a entrada desktop, configura as regras do Hyprland (incluindo `idle_inhibit = "always"` na projeção) e grava a regra de escala 1 do projetor em `~/.config/hypr/monitors.lua`. Revise-o antes de rodar.
 
 ---
 
@@ -255,7 +285,10 @@ Depois de liberar o UFW, para conectar pelo celular (sem depender do QR Code):
   Extraia-o (`--appimage-extract`) e rode o instalador extraído, como no passo 1.
 
 - **Imagem do projetor muito pequena/grande**  
-  Verifique a escala: `hyprctl monitors`. Defina `1` para `HDMI-A-1`.
+  Verifique a escala: `hyprctl monitors`. Defina `1` para `HDMI-A-1` e confirme a regra `hl.monitor` em `~/.config/hypr/monitors.lua` (veja `examples/monitors.snippet.lua`). O comando `omarchy hyprland monitor scaling` não persiste se o projetor não estiver conectado.
+
+- **ESC tira a apresentação do ar / projetor fica sem imagem**  
+  No Holyrics, **ESC** é o atalho "Encerrar a apresentação atual" (`SLIDE_EXIT`), não "pausar a transmissão". Ele mostra o papel de parede/tela preta. Para manter algo no telão durante o culto, use **F10** (tela preta) ou **F8/Shift+F8** (papel de parede); em Configurações de exibição, ative **Exibir papel de parede** no monitor público. Também é possível trocar/remover o atalho do ESC em Ajuda → Teclas de atalho editáveis.
 
 - **Erros de config após editar**  
   Rode `hyprctl reload` e depois `hyprctl configerrors`, corrigindo as linhas apontadas.

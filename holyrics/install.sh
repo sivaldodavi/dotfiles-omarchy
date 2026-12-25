@@ -13,6 +13,7 @@ HYPR_DIR="$HOME/.config/hypr"
 HOLYRICS_LUA="$HYPR_DIR/holyrics.lua"
 HYPR_LAND="$HYPR_DIR/hyprland.lua"
 AUTOSTART="$HYPR_DIR/autostart.lua"
+MONITORS="$HYPR_DIR/monitors.lua"
 GTK2_URL="https://archive.archlinux.org/packages/g/gtk2/gtk2-2.24.33-5-x86_64.pkg.tar.zst"
 GTK2_PKG="/tmp/gtk2-holyrics.pkg.tar.zst"
 
@@ -66,9 +67,23 @@ cat > "$HOLYRICS_LUA" <<LUA
 -- do Hyprland não gerenciá-las (foi feito para WMs não-tiling).
 o.window("Holyrics", { float = true, no_blur = true, opaque = true })
 
--- Janelas de projeção e wallpaper vão para o projetor ($PROJECTOR_OUTPUT) em fullscreen,
--- sem roubar foco, sem blur/dim/sombra e impedindo a tela de apagar/bloquear.
-o.window({ class = "Holyrics", title = "^(Presentation.*|Wallpaper - Public)$" }, {
+-- Camadas de vídeo de fundo do Holyrics: só vão para o projetor ($PROJECTOR_OUTPUT),
+-- sem fullscreen para não competir com a janela pública.
+o.window({ class = "Holyrics", title = "^Presentation - Video BG Layer.*$" }, {
+  float = true,
+  monitor = "$PROJECTOR_OUTPUT",
+  no_anim = true,
+  no_focus = true,
+  no_blur = true,
+  opaque = true,
+  no_dim = true,
+  no_shadow = true,
+  ["hyprbars:no_bar"] = true,
+})
+
+-- Só a janela pública e o papel de parede público vão para o projetor em
+-- fullscreen, sem roubar foco, sem blur/dim/sombra e mantendo a tela acesa.
+o.window({ class = "Holyrics", title = "^(Presentation - Public|Wallpaper - Public)$" }, {
   float = true,
   fullscreen = true,
   monitor = "$PROJECTOR_OUTPUT",
@@ -102,8 +117,16 @@ end)
 LUA
 fi
 
-echo "==> Setting projector scale to 1 ($PROJECTOR_OUTPUT)..."
-omarchy hyprland monitor scaling --monitor "$PROJECTOR_OUTPUT" 1 2>/dev/null || true
+echo "==> Ensuring projector scale rule (scale 1) for $PROJECTOR_OUTPUT in monitors.lua..."
+touch "$MONITORS"
+if ! grep -q "hl.monitor({ output = \"$PROJECTOR_OUTPUT\"" "$MONITORS"; then
+  cat >> "$MONITORS" <<LUA
+
+-- Projetor BenQ (800x600): escala 1. Sem isso o Hyprland usa escala 2 e a
+-- projeção fica com metade da resolução lógica (400x300).
+hl.monitor({ output = "$PROJECTOR_OUTPUT", mode = "preferred", position = "auto", scale = 1 })
+LUA
+fi
 
 echo "==> Installing Bebas Neue font (optional)..."
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

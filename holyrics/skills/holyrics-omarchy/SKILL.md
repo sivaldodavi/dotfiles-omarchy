@@ -64,9 +64,13 @@ end)
 
 ### 5. Escala do projetor
 
-```bash
-omarchy hyprland monitor scaling --monitor HDMI-A-1 1
+Adicione em `~/.config/hypr/monitors.lua` (vale mesmo se o projetor for conectado depois):
+
+```lua
+hl.monitor({ output = "HDMI-A-1", mode = "preferred", position = "auto", scale = 1 })
 ```
+
+O comando `omarchy hyprland monitor scaling --monitor HDMI-A-1 1` só aplica com o projetor conectado e não persiste se ele não estiver presente.
 
 ### 6. Regras de janela
 
@@ -75,7 +79,19 @@ Criar `~/.config/hypr/holyrics.lua`:
 ```lua
 o.window("Holyrics", { float = true, no_blur = true, opaque = true })
 
-o.window({ class = "Holyrics", title = "^(Presentation.*|Wallpaper - Public)$" }, {
+o.window({ class = "Holyrics", title = "^Presentation - Video BG Layer.*$" }, {
+  float = true,
+  monitor = "HDMI-A-1",
+  no_anim = true,
+  no_focus = true,
+  no_blur = true,
+  opaque = true,
+  no_dim = true,
+  no_shadow = true,
+  ["hyprbars:no_bar"] = true,
+})
+
+o.window({ class = "Holyrics", title = "^(Presentation - Public|Wallpaper - Public)$" }, {
   float = true,
   fullscreen = true,
   monitor = "HDMI-A-1",
@@ -114,7 +130,8 @@ hyprctl configerrors
 - Projeção no monitor errado: verifique títulos exatos com `hyprctl clients` e adicione padrões faltantes.
 - Janelas em branco: instale o GTK2.
 - AppImage não roda: extraia antes.
-- Imagem do projetor com tamanho errado: defina escala 1.
+- Imagem do projetor com tamanho errado: defina escala 1 em `~/.config/hypr/monitors.lua` (veja `examples/monitors.snippet.lua`).
+- ESC tira a apresentação do ar: no Holyrics o ESC encerra a apresentação atual (`SLIDE_EXIT`) e mostra papel de parede/tela preta. Use F10 (tela preta) ou F8/Shift+F8 (papel de parede), ative "Exibir papel de parede" no monitor público e/ou troque o atalho em Ajuda → Teclas de atalho editáveis.
 
 ## Observações
 
